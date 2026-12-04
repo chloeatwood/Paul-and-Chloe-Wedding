@@ -10,7 +10,8 @@ export const wedding = {
   rsvpDeadline: "RSVP deadline to be announced",
   rsvpUrl: "https://forms.gle/REPLACE_WITH_YOUR_GOOGLE_FORM",
   contactEmail: "Add your wedding email here",
-  contactPhone: "Add a phone number here if you want guests to contact you"
+  contactPhone: "Add a phone number here if you want guests to contact you",
+  songRequestUrl: "https://forms.gle/REPLACE_WITH_YOUR_SONG_FORM",
 };
 
 // Palette based on the Birdy Grey Wisteria and Sky Blue swatches.

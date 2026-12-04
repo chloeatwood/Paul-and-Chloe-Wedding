@@ -6,6 +6,7 @@ const navItems = [
   ["Home", "/"],
   ["Reception Details", "/reception"],
   ["Travel & Accommodations", "/travel"],
+  ["Song Requests", "/songs"],
   ["FAQ", "/faq"],
   ["RSVP", "/rsvp"]
 ];
@@ -58,7 +59,6 @@ function Home() {
     <>
       <section className="hero">
         <div className="hero-overlay">
-          <p className="eyebrow light">TOGETHER WITH THEIR FAMILIES</p>
           <h1 className="hero-title">Chloe <span>&</span> Paul</h1>
           <p className="hero-date">{wedding.monthYear}</p>
           <div className="hero-rule" />
@@ -107,31 +107,77 @@ function Home() {
 function Reception() {
   return (
     <main className="content page-content">
-      <PageIntro eyebrow="THE CELEBRATION" title="Reception Details" description="We can't wait to celebrate together! Here are the details for our reception." />
+      <PageIntro
+        eyebrow="THE CELEBRATION"
+        title="Reception Details"
+        description="A day filled with good food, happy memories, and the people we love. We can't wait to celebrate with you!"
+      />
+
       <div className="details-card">
         <p className="eyebrow">PLEASE JOIN US</p>
         <h2>{wedding.displayNames}</h2>
-        <p className="detail-date">{wedding.date} · {wedding.receptionTime}</p>
+        <p className="detail-date">
+          {wedding.date} · {wedding.receptionTime}
+        </p>
         <div className="thin-rule" />
         <h3>{wedding.venue}</h3>
         <p>{wedding.address}</p>
-        <p className="placeholder-note">Venue, date, and timing will be updated once everything is confirmed.</p>
+        <p className="placeholder-note">
+          Final venue and timing details will be shared here.
+        </p>
       </div>
+
       <div className="two-column">
         <article className="info-panel">
-          <span className="panel-icon">✦</span>
-          <h3>Food & Drinks</h3>
-          <p>We’re planning a relaxed meal with food and refreshments. More information about the menu and bar arrangements will be added closer to the day.</p>
+          <span className="panel-icon">✿</span>
+          <h3>Food & Refreshments</h3>
+          <p>
+            Enjoy a relaxed meal, refreshments, and plenty of
+            time to catch up with friends and family. More
+            details about the menu will be shared closer to
+            the celebration.
+          </p>
         </article>
+
         <article className="info-panel">
-          <span className="panel-icon">❧</span>
-          <h3>What to Wear</h3>
-          <p>Our celebration will have a romantic vineyard feel. We’ll share the dress code once the venue and plans are finalized.</p>
+          <span className="panel-icon">♫</span>
+          <h3>Music & Dancing</h3>
+          <p>
+            We'll have a playlist filled with music we love,
+            and we'd love to hear your favorites too!
+            Visit our Song Requests page to suggest a song
+            for the celebration.
+          </p>
+        </article>
+
+        <article className="info-panel">
+          <span className="panel-icon">♡</span>
+          <h3>Time Together</h3>
+          <p>
+            Most importantly, we're looking forward to
+            spending time with everyone. Come ready to
+            relax, laugh, make memories, and enjoy the day.
+          </p>
+        </article>
+
+        <article className="info-panel">
+          <span className="panel-icon">✧</span>
+          <h3>Little Memories</h3>
+          <p>
+            We'll have a guest book where you can leave us
+            a note or a favorite memory. We can't wait to
+            look back on all the kind messages!
+          </p>
         </article>
       </div>
+
       <div className="notice">
-        <strong>A note about the ceremony</strong>
-        <p>Ceremony details will be shared directly with the guests invited to the ceremony. This website is for reception information.</p>
+        <strong>A Note About Gifts</strong>
+        <p>
+          Your presence is the only gift we need. Please,
+          no gifts! We're simply looking forward to
+          celebrating with you.
+        </p>
       </div>
     </main>
   );
@@ -167,14 +213,34 @@ function Travel() {
 }
 
 const faqs = [
-  ["When should I RSVP?", "Please reply by the RSVP deadline shown on your invitation. We’ll add the exact date here once it is set."],
-  ["Can I bring a guest?", "Please RSVP only for the people named on your invitation. If you have a question about your invitation, contact Chloe or Paul."],
-  ["Are children invited?", "Please refer to the names listed on your invitation. If you are unsure, reach out to us."],
-  ["What should I wear?", "We’ll share the dress code once the venue and reception plans are finalized."],
-  ["Will food be served?", "Yes, we are planning a meal. Menu and dietary information will be shared closer to the wedding."],
-  ["Will there be alcoholic drinks?", "We’re still finalizing the bar arrangements. We’ll update this page when details are confirmed."],
-  ["Is there a gift registry?", "Your presence is what matters most to us. We are not planning to have a traditional gift registry."],
-  ["Who should I contact with questions?", "You can reach Chloe or Paul using the contact information provided with your invitation."]
+  [
+    "When should I RSVP?",
+    "Please return the RSVP card included with your invitation by the deadline printed on the card."
+  ],
+  [
+    "Can I bring a guest?",
+    "Please RSVP only for the people named on your invitation. If you have a question, contact Chloe or Paul."
+  ],
+  [
+    "Are children invited?",
+    "Please refer to the names listed on your invitation. If you are unsure, reach out to us."
+  ],
+  [
+    "Will food be served?",
+    "Yes! We are planning a meal. Menu and dietary information will be shared closer to the wedding."
+  ],
+  [
+    "Will there be alcoholic drinks?",
+    "We are still finalizing the bar arrangements. We will share more details when everything is confirmed."
+  ],
+  [
+    "Do you have a gift registry?",
+    "Your presence is the only gift we need. Please, no gifts! We are simply looking forward to celebrating with you."
+  ],
+  [
+    "Who should I contact with questions?",
+    "You can reach Chloe or Paul using the contact information provided with your invitation."
+  ]
 ];
 
 function FAQ() {
@@ -196,17 +262,85 @@ function FAQ() {
   );
 }
 
+function SongRequests() {
+  const hasSongForm =
+    wedding.songRequestUrl &&
+    !wedding.songRequestUrl.includes("REPLACE");
+
+  return (
+    <main className="content page-content">
+      <PageIntro
+        eyebrow="HELP BUILD OUR PLAYLIST"
+        title="Song Requests"
+        description="Help us fill the dance floor with songs you love!"
+      />
+
+      <div className="rsvp-card">
+        <div className="rsvp-flower">♫</div>
+        <h2>What's your favorite song?</h2>
+
+        <p>
+          Have a song that gets you singing along or dancing?
+          We'd love to hear it! Submit your favorite songs
+          and help us build the playlist for our celebration.
+        </p>
+
+        {hasSongForm ? (
+          <a
+            className="button"
+            href={wedding.songRequestUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Submit a Song <span>↗</span>
+          </a>
+        ) : (
+          <p className="placeholder-note">
+            Our song request form will be available here soon!
+          </p>
+        )}
+
+        <p className="placeholder-note">
+          Feel free to submit more than one song!
+        </p>
+      </div>
+    </main>
+  );
+}
+
 function RSVP() {
   return (
     <main className="content page-content">
-      <PageIntro eyebrow="KINDLY REPLY" title="RSVP" description="We hope you can celebrate with us! Please reply by the date on your invitation." />
+      <PageIntro
+        eyebrow="KINDLY REPLY"
+        title="RSVP"
+        description="We hope you can celebrate with us!"
+      />
+
       <div className="rsvp-card">
         <div className="rsvp-flower">✿</div>
         <h2>Will you join us?</h2>
-        <p>Use the RSVP link below to let us know whether you’ll be attending. Please submit one response for the people named on your invitation.</p>
-        <p className="rsvp-deadline">PLEASE RESPOND BY: {wedding.rsvpDeadline}</p>
-        <a className="button" href={wedding.rsvpUrl} target="_blank" rel="noreferrer">Open RSVP form <span>↗</span></a>
-        <p className="placeholder-note">The RSVP form link is a placeholder for now. Replace it with your Google Form link when you create it.</p>
+
+        <p>
+          Please complete the RSVP card included with your
+          invitation and return it to us by mail.
+        </p>
+
+        <p className="rsvp-deadline">
+          PLEASE RESPOND BY: {wedding.rsvpDeadline}
+        </p>
+
+        <div className="thin-rule" />
+
+        <p>
+          If you need to respond another way or have any
+          questions, please contact Chloe or Paul using
+          the information provided with your invitation.
+        </p>
+
+        <p className="placeholder-note">
+          We look forward to celebrating with you!
+        </p>
       </div>
     </main>
   );
@@ -222,6 +356,7 @@ export default function App() {
         <Route path="/travel" element={<Travel />} />
         <Route path="/faq" element={<FAQ />} />
         <Route path="/rsvp" element={<RSVP />} />
+        <Route path="/songs" element={<SongRequests />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <Footer />
